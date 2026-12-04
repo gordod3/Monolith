@@ -84,6 +84,9 @@ public sealed partial class DeviceLinkSystem
         if (!_deviceLinkSinkQuery.Resolve(sink, ref sink.Comp))
             return;
 
+        if (!_deviceNetwork.CanReceiveFrom(sink.Owner, source.Owner))
+            return;
+
         var invokeCounter = GetEffectiveInvokeCounter(sink.Comp);
         if (invokeCounter > sink.Comp.InvokeLimit)
         {
@@ -129,6 +132,9 @@ public sealed partial class DeviceLinkSystem
         where T : ISignalNetworkPayload
     {
         if (!_deviceLinkSinkQuery.Resolve(sink, ref sink.Comp))
+            return;
+
+        if (!_deviceNetwork.CanReceiveFrom(sink.Owner, source.Owner))
             return;
 
         var invokeCounter = GetEffectiveInvokeCounter(sink.Comp);

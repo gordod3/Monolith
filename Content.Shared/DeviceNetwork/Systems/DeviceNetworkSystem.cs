@@ -194,6 +194,9 @@ public sealed partial class DeviceNetworkSystem : EntitySystem
             if (connection.Owner == packet.Sender.Owner)
                 continue;
 
+            if (!CanReceiveFrom(connection.Owner, packet.Sender.Owner))
+                continue;
+
             var beforeEv = new BeforePacketSentEvent(
                 packet.NetId,
                 packet.Address,
@@ -209,5 +212,16 @@ public sealed partial class DeviceNetworkSystem : EntitySystem
 
             RaiseLocalEvent(connection.Owner, ref packet);
         }
+    }
+
+    /// <summary>
+    /// Checks the receiver's same-grid restriction for a packet or directly linked signal.
+    /// </summary>
+    public bool CanReceiveFrom(EntityUid receiver, EntityUid sender)
+    {
+        if (!_deviceQuery.TryComp(receiver, out var device) || !device.ReceiveOnlySameGrid)
+            return true;
+
+        return Transform(sender).GridUid is { } grid && Transform(receiver).GridUid == grid;
     }
 }

@@ -87,6 +87,13 @@ public sealed partial class DeviceNetworkComponent : Component
     public bool AutoConnect = true;
 
     /// <summary>
+    /// Whether this device should only receive packets and linked signals from the same grid.
+    /// Devices not on a grid cannot send to a restricted receiver.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool ReceiveOnlySameGrid;
+
+    /// <summary>
     /// Whether this device's address can be saved to device-lists
     /// </summary>
     [DataField, AutoNetworkedField]
